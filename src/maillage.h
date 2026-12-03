@@ -19,9 +19,14 @@ struct arete {
 };
 
 // Un triangle : indices de ses 3 sommets, toujours dans le sens trigo.
+// On stocke aussi son cercle circonscrit (centre + rayon au carré),
+// calculé une seule fois à la création du triangle.
 struct triangle {
     int s[3];
     int ref;
+
+    double cx, cy;   // centre du cercle circonscrit
+    double r2;       // rayon au carré
 };
 
 struct maillage {
