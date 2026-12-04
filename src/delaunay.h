@@ -20,6 +20,7 @@ void cercle_circonscrit(const maillage& m, triangle& t);
 // (t.cx, t.cy, t.r2 doivent déjà être calculés)
 bool dans_cercle(const triangle& t, const point& P);
 
+
 // Clé unique d'une arête : (plus petit indice, plus grand indice)
 std::pair<int,int> cle(int i, int j);
 
