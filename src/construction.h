@@ -4,28 +4,8 @@
 #include "maillage.h"
 #include "delaunay.h"
 
-maillage boite (geom g, int ref, double marge)
-{   
-};
-
-maillage contruct (geom g)
-{
-};
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+maillage boite (geom g, double marge);
+maillage contruct (geom g){};
 
 
 

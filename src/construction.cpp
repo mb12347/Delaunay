@@ -1,6 +1,6 @@
 #include "maillage.h"
 
-maillage boite (geom g, int ref, double marge)
+maillage boite (geom g, double marge)
 {   
 
     maillage m;
@@ -10,8 +10,7 @@ maillage boite (geom g, int ref, double marge)
 
     double x,y;
 
-    double xmax=0.,ymax=0.,xmin=0.,ymin=0.;
-
+    double xmax=g._point_geom[0].x,ymax=g._point_geom[0].y,xmin=g._point_geom[0].x,ymin=g._point_geom[0].y;
 
     for (int i=0; i< g._point_geom.size(); i++)
     {
@@ -38,40 +37,25 @@ maillage boite (geom g, int ref, double marge)
         }       
     }
 
-        c1.x=xmin-marge;
-        c1.y=ymin-marge;
-        c2.x=xmax+marge;
-        c2.y=ymin-marge;
-        c3.x=xmax+marge;
-        c4.y=xmax+marge;
-        c4.x=xmin-marge;
-        c4.y=ymax+marge;
+        c1={xmin-marge,ymin-marge,1};
+        c2={xmax+marge,ymin-marge,1};
+        c3={xmax+marge,ymax+marge,1};
+        c4={xmin-marge,ymax+marge,1};
 
         m._point_maillage={c1,c2,c3,c4};
 
-        b1.p1=c1;
-        b1.p2=c2;
-        b2.p1=c2;
-        b2.p2=c3;
-        b3.p1=c3;
-        b3.p2=c4;
-        b4.p1=c4;
-        b4.p2=c1;
-
-        b5.p1=c2;
-        b5.p2=c4;
-
+        b1={{0,1},1};
+        b2={{1,2},1};
+        b3={{2,3},1};
+        b4={{3,4},1};
+        b5={{1,4},0};
+        
         m._arete_maillage={b1,b2,b3,b4};
 
-        t1.a1=b1;
-        t1.a2=b5;
-        t1.a3=b4;
-
-        t2.a1=b2;
-        t2.a2=b3;
-        t2.a3=b5;
+        t1={{0,1,3},1};
+        t2={{1,2,3},2};
 
         m._triangle_maillage={t1,t2};
         
-    return m
+    return m;
 }
