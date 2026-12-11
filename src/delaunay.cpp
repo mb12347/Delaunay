@@ -35,9 +35,11 @@ bool dans_cercle(const triangle& t, const point& P) {
     return d2 < t.r2;
 }
 
+// Clé d'une arête : (plus petit indice, plus grand indice) pour ne pas avoir de doublons
 std::pair<int,int> cle(int i, int j) {
     return {std::min(i, j), std::max(i, j)};
 }
+
 
 // =====================================================================
 //  Insertion d'un point (Bowyer-Watson)
@@ -45,5 +47,57 @@ std::pair<int,int> cle(int i, int j) {
 
 void delaunay(maillage& m, int ip) {
 
-    return 0;
+    std::cout<< "coucou" << std::endl;
+
+    const point& P = m._point_maillage[ip];
+
+    std::map<std::pair<int,int>, int> compteur;   // (clé, valeur) = (arête, nombre d'apparitions dans la cavité)
+    std::vector<triangle> garde;                  // triangles conservés + nouveaux triangles
+
+    for (const triangle& t : m._triangle_maillage) {
+        //  Création des cavités : on enlève les triangles dont le cercle circonscrit contient P, et on compte leurs arêtes
+        if (dans_cercle(t, P) == true)
+        {
+            compteur[cle(t.s[0], t.s[1])]++;
+            compteur[cle(t.s[1], t.s[2])]++;
+            compteur[cle(t.s[2], t.s[0])]++;
+        }
+        else
+        {
+            garde.push_back(t);
+        }
+    }
+
+
+    // --- Étape 2 : bord de la cavité + nouveaux triangles ------------
+
+    // elem.first  = l'arête (paire d'indices de sommets)
+    // elem.second = nombre d'apparitions dans la cavité (1 = bord, 2 = intérieur)
+    for (const auto& elem : compteur) {
+        if (elem.second == 1) { // alors l'arête est sur le bord de la cavité
+            triangle nouveau_triangle;
+
+            // Le triangle (sommet1, sommet2, P)
+            nouveau_triangle.s[0] = elem.first.first;
+            nouveau_triangle.s[1] = elem.first.second;
+            nouveau_triangle.s[2] = ip;
+            nouveau_triangle.ref  = 0;
+
+            // cle() a trié les indices : on remet le triangle dans le sens trigo
+            const point& A = m._point_maillage[nouveau_triangle.s[0]];
+            const point& B = m._point_maillage[nouveau_triangle.s[1]];
+            if (orient(A, B, P) < 0) {
+                std::swap(nouveau_triangle.s[0], nouveau_triangle.s[1]);
+            }
+
+            // On remplit le cercle circonscrit du nouveau triangle (cx, cy, r2)
+            cercle_circonscrit(m, nouveau_triangle);
+
+            garde.push_back(nouveau_triangle);
+        }
+        // si elem.second == 2 : arête intérieure, on l'ignore
+    }
+
+    // --- Étape 3 : remplacer les triangles du maillage --------------
+    // TODO
 }
