@@ -79,27 +79,59 @@ maillage construct (geom g)
 
 }
 
-int egal_point (point p1, point p2)
+
+
+int point_dans_t (int i, triangle t)
+{
+    if (t.s[0]==i || t.s[1]==i || t.s[2]==i)
     {
-        if (p1.x==p2.x && p1.y==p2.y)
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
+}
+
+int trouve_arete(int i1, int i2,std::vector<arete> a)
+{
+    for (int i=0; i<a.size(); i++)
+    {
+        if (a[i].s[0]== i1 && a[i].s[1]==i2)
         {
-            return 1;
+            return(i);
         }
         else
         {
-            return 0;
+            return -1;
         }
     }
 
-void replace_arete(point p1,point p2, maillage m)
+}
+
+void replace_arete(int i1,int i2, maillage m)
 
 {
+    int ind;
 
-     std::map<std::pair<int,int>, int> compteur;
+    std::map<std::pair<int,int>, int> compteur;
 
      for (const triangle& t : m._triangle_maillage) {
-        if (egal_point(m._point_maillage[t.s[0]],p1) == 1 )
+        if (point_dans_t(i1,t)==1 or point_dans_t(i2,t))
         {
+            compteur[cle(t.s[0], t.s[1])]++;
+            compteur[cle(t.s[1], t.s[2])]++;
+            compteur[cle(t.s[2], t.s[0])]++;
         }
     }
+
+    for (const auto& elem : compteur) {
+        if (elem.second == 2) 
+        {
+            ind=trouve_arete(elem.first.first,elem.first.second,m._arete_maillage);
+            m._arete_maillage[ind].s[0]=std::min(i1,i2);
+            m._arete_maillage[ind].s[1]=std::max(i1,i2);
+        }
+    }
+
 }
