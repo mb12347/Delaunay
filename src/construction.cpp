@@ -56,7 +56,11 @@ maillage boite (geom g, double marge)
         t1={{0,1,3},1};
         t2={{1,2,3},2};
 
+        cercle_circonscrit(m,t1);
+        cercle_circonscrit(m,t2);
+
         m._triangle_maillage={t1,t2};
+
         
     return m;
 }
