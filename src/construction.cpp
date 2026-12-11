@@ -1,4 +1,5 @@
-#include "maillage.h"
+
+#include "construction.h"
 
 maillage boite (geom g, double marge)
 {   
@@ -49,7 +50,7 @@ maillage boite (geom g, double marge)
         b3={{2,3},1};
         b4={{3,4},1};
         b5={{1,4},0};
-        
+
         m._arete_maillage={b1,b2,b3,b4};
 
         t1={{0,1,3},1};
@@ -58,4 +59,21 @@ maillage boite (geom g, double marge)
         m._triangle_maillage={t1,t2};
         
     return m;
+}
+
+maillage construct (geom g)
+{
+    maillage m;
+    int n;
+
+    m=boite(g,1.0);
+    n=g._point_geom.size();
+
+    for (int i=0; i<n ; i++ )
+    {
+        m=delaunay(m,i);
+    }
+
+    return m;
+
 }

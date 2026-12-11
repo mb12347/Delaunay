@@ -7,6 +7,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <sstream>
 
 void ecrire_points(const std::vector<point>& points, const std::string& nom_fichier);
 geom in_geom(const std::string& nom_fichier);
