@@ -56,6 +56,8 @@ geom in_geom(const std::string& nom_fichier){
             std::istringstream lecture(ligne);
             lecture >> ag[j].s[0] >> ag[j].s[1] >> ag[j].ref;
             j=j+1;
+            ag[j].s[0]=ag[j].s[0]-1;
+            ag[j].s[1]=ag[j].s[1]-1;
         }
 
            if (debut_arete==1)
