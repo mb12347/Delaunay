@@ -48,8 +48,8 @@ maillage boite (geom g, double marge)
         b1={{0,1},1};
         b2={{1,2},1};
         b3={{2,3},1};
-        b4={{3,4},1};
-        b5={{1,4},0};
+        b4={{3,0},1};
+        b5={{1,3},0};
 
         m._arete_maillage={b1,b2,b3,b4};
 
@@ -75,9 +75,88 @@ maillage construct (geom g)
 
     for (int i=0; i<n ; i++ )
     {
-        delaunay(m,i);
+        m._point_maillage.push_back(g._point_geom[i]);
+        delaunay(m, m._point_maillage.size() - 1);
+    }
+    // for (int i = 0; i < m._triangle_maillage.size(); i++)
+    // {
+    //     if (trouve_arete(m._triangle_maillage[i].s[0], m._triangle_maillage[i].s[1], m._arete_maillage) != -1)
+    //     {
+    //         arete a;
+    //         a.s[0] = m._triangle_maillage[i].s[0];
+    //         a.s[1] = m._triangle_maillage[i].s[1];
+    //         a.ref = 0;
+    //         m._arete_maillage.push_back(a);
+    //     }   
+    //     if (trouve_arete(m._triangle_maillage[i].s[1], m._triangle_maillage[i].s[2], m._arete_maillage) != -1)
+    //     {
+    //         arete a;
+    //         a.s[0] = m._triangle_maillage[i].s[1];
+    //         a.s[1] = m._triangle_maillage[i].s[2];
+    //         a.ref = 0;
+    //         m._arete_maillage.push_back(a);
+    //     }
+    //     if (trouve_arete(m._triangle_maillage[i].s[2], m._triangle_maillage[i].s[0], m._arete_maillage) != -1)
+    //     {
+    //         arete a;
+    //         a.s[0] = m._triangle_maillage[i].s[2];      
+    //         a.s[1] = m._triangle_maillage[i].s[0];
+    //         a.ref = 0;
+    //         m._arete_maillage.push_back(a);
+    //     }
+
+    // }
+    return m;
+}
+
+int point_dans_t (int i, triangle t)
+{
+    if (t.s[0]==i || t.s[1]==i || t.s[2]==i)
+    {
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
+}
+
+int trouve_arete(int i1, int i2,std::vector<arete> a)
+{
+    for (int i=0; i<a.size(); i++)
+    {
+        if (a[i].s[0]== i1 && a[i].s[1]==i2)
+        {
+            return(i);
+        }
+    }
+    return -1;
+
+}
+
+void replace_arete(int i1,int i2, maillage m)
+
+{
+    int ind;
+
+    std::map<std::pair<int,int>, int> compteur;
+
+     for (const triangle& t : m._triangle_maillage) {
+        if (point_dans_t(i1,t)==1 or point_dans_t(i2,t))
+        {
+            compteur[cle(t.s[0], t.s[1])]++;
+            compteur[cle(t.s[1], t.s[2])]++;
+            compteur[cle(t.s[2], t.s[0])]++;
+        }
     }
 
-    return m;
+    for (const auto& elem : compteur) {
+        if (elem.second == 2) 
+        {
+            ind=trouve_arete(elem.first.first,elem.first.second,m._arete_maillage);
+            m._arete_maillage[ind].s[0]=std::min(i1,i2);
+            m._arete_maillage[ind].s[1]=std::max(i1,i2);
+        }
+    }
 
 }
