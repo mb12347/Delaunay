@@ -28,5 +28,7 @@ int main() {
 
     out_maillage(m1,"M1.msh");
 
+    printf("Nombre de triangles : %d\n",m1._triangle_maillage.size());
+
     return 0;
 }

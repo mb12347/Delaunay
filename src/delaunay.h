@@ -5,6 +5,7 @@
 #include <map>
 #include <utility>
 #include "maillage.h"
+#include "delaunay.h"
 
 // ---------- Outils géométriques ----------
 

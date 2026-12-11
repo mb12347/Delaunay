@@ -55,9 +55,9 @@ geom in_geom(const std::string& nom_fichier){
         {
             std::istringstream lecture(ligne);
             lecture >> ag[j].s[0] >> ag[j].s[1] >> ag[j].ref;
-            j=j+1;
             ag[j].s[0]=ag[j].s[0]-1;
             ag[j].s[1]=ag[j].s[1]-1;
+            j=j+1; 
         }
 
            if (debut_arete==1)
@@ -144,7 +144,7 @@ void out_maillage(const maillage m,const std::string& nom_fichier){
 
     for (int i=0; i< na; i++) {
 
-        fichier<< m._arete_maillage[i].s[0] << " " << m._arete_maillage[i].s[1] << " " << m._arete_maillage[i].ref<< "\n"; 
+        fichier<< m._arete_maillage[i].s[0]+1 << " " << m._arete_maillage[i].s[1]+1 << " " << m._arete_maillage[i].ref<< "\n"; 
 
     }
 
@@ -154,7 +154,7 @@ void out_maillage(const maillage m,const std::string& nom_fichier){
 
      for (int i=0; i< nt; i++) {
 
-        fichier<< m._triangle_maillage[i].s[0] << " " << m._triangle_maillage[i].s[1] << " " << m._triangle_maillage[i].s[2]<< " " << m._triangle_maillage[i].ref<< "\n"; 
+        fichier<< m._triangle_maillage[i].s[0]+1 << " " << m._triangle_maillage[i].s[1]+1 << " " << m._triangle_maillage[i].s[2]+1 << " " << m._triangle_maillage[i].ref<< "\n"; 
 
     }
 

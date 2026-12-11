@@ -94,10 +94,13 @@ void delaunay(maillage& m, int ip) {
             cercle_circonscrit(m, nouveau_triangle);
 
             garde.push_back(nouveau_triangle);
+            printf("Nouveau triangle : %d %d %d\n", nouveau_triangle.s[0], nouveau_triangle.s[1], nouveau_triangle.s[2]);
         }
         // si elem.second == 2 : arête intérieure, on l'ignore
     }
 
     // --- Étape 3 : remplacer les triangles du maillage --------------
-    // TODO
+
+    m._triangle_maillage = garde;
+
 }

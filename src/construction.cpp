@@ -48,15 +48,19 @@ maillage boite (geom g, double marge)
         b1={{0,1},1};
         b2={{1,2},1};
         b3={{2,3},1};
-        b4={{3,4},1};
-        b5={{1,4},0};
+        b4={{3,0},1};
+        b5={{1,3},0};
 
         m._arete_maillage={b1,b2,b3,b4};
 
         t1={{0,1,3},1};
         t2={{1,2,3},2};
 
+        cercle_circonscrit(m,t1);
+        cercle_circonscrit(m,t2);
+
         m._triangle_maillage={t1,t2};
+
         
     return m;
 }
@@ -72,11 +76,37 @@ maillage construct (geom g)
     for (int i=0; i<n ; i++ )
     {
         m._point_maillage.push_back(g._point_geom[i]);
-        delaunay(m,i);
+        delaunay(m, m._point_maillage.size() - 1);
     }
+    // for (int i = 0; i < m._triangle_maillage.size(); i++)
+    // {
+    //     if (trouve_arete(m._triangle_maillage[i].s[0], m._triangle_maillage[i].s[1], m._arete_maillage) != -1)
+    //     {
+    //         arete a;
+    //         a.s[0] = m._triangle_maillage[i].s[0];
+    //         a.s[1] = m._triangle_maillage[i].s[1];
+    //         a.ref = 0;
+    //         m._arete_maillage.push_back(a);
+    //     }   
+    //     if (trouve_arete(m._triangle_maillage[i].s[1], m._triangle_maillage[i].s[2], m._arete_maillage) != -1)
+    //     {
+    //         arete a;
+    //         a.s[0] = m._triangle_maillage[i].s[1];
+    //         a.s[1] = m._triangle_maillage[i].s[2];
+    //         a.ref = 0;
+    //         m._arete_maillage.push_back(a);
+    //     }
+    //     if (trouve_arete(m._triangle_maillage[i].s[2], m._triangle_maillage[i].s[0], m._arete_maillage) != -1)
+    //     {
+    //         arete a;
+    //         a.s[0] = m._triangle_maillage[i].s[2];      
+    //         a.s[1] = m._triangle_maillage[i].s[0];
+    //         a.ref = 0;
+    //         m._arete_maillage.push_back(a);
+    //     }
 
+    // }
     return m;
-
 }
 
 int point_dans_t (int i, triangle t)
@@ -101,6 +131,7 @@ int trouve_arete(int i1, int i2,std::vector<arete> a)
         }
     }
     return -1;
+
 }
 
 
