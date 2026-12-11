@@ -71,9 +71,35 @@ maillage construct (geom g)
 
     for (int i=0; i<n ; i++ )
     {
+        m._point_maillage.push_back(g._point_geom[i]);
         delaunay(m,i);
     }
 
     return m;
 
+}
+
+int egal_point (point p1, point p2)
+    {
+        if (p1.x==p2.x && p1.y==p2.y)
+        {
+            return 1;
+        }
+        else
+        {
+            return 0;
+        }
+    }
+
+void replace_arete(point p1,point p2, maillage m)
+
+{
+
+     std::map<std::pair<int,int>, int> compteur;
+
+     for (const triangle& t : m._triangle_maillage) {
+        if (egal_point(m._point_maillage[t.s[0]],p1) == 1 )
+        {
+        }
+    }
 }

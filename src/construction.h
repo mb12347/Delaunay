@@ -7,6 +7,8 @@
 
 maillage boite (geom g, double marge);
 maillage construct (geom g);
+int egal_point (point p1, point p2)
+void replace_arete(point p1,point p2, maillage m);
 
 
 
