@@ -100,8 +100,9 @@ int trouve_arete(int i1, int i2,std::vector<arete> a)
             return(i);
         }
     }
-    return -1
+    return -1;
 }
+
 
 
 
